@@ -1,6 +1,6 @@
 # ClubPass — Tickets for Student Club Events
 
-**Author:** [Твоє Ім'я Прізвище], Group [Твоя Група]
+**Author:** Бобрис Богдан, Group ІПЗ-31
 
 ClubPass is a small web system for managing tickets to student club events at the university. Organizers publish upcoming events with a limited number of seats and ticket prices, while visitors browse events, book tickets, and pay for them online. Today, registration and payments are handled manually through Google Forms and bank card transfers in messenger chats, which leads to oversold seats, unverified payments, and lost attendee lists at the entrance.
 
