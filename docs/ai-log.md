@@ -30,3 +30,12 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I asked** | Generate a Mermaid sequence diagram for UC2 Book Ticket, a state machine for Ticket matching Lab 2's TicketStatus, and a complete state-event table with edge-case findings. |
 | **What I accepted** | The sequence diagram with `alt` branches for extensions 4a–4c, the 5-state machine with guards and effects, the full state-event matrix, and findings F1 (cancelling a Paid ticket >= 24h before event) and F2 (idempotent handling of duplicate payment webhooks). |
 | **What I rejected and why** | Rejected adding `Payment Provider` directly into the `Book Ticket` sequence diagram because payment happens in a separate use case (`UC3 Pay for Ticket`), keeping UC2 focused and aligned with Lab 1. |
+
+## Lab 4 — Architecture
+
+| Field | Content |
+| :--- | :--- |
+| **Tool and model** | Gemini |
+| **What I asked** | Write a Structurizr DSL C4 model (System Context and Container views) for ClubPass using Java and SQLite, and draft ADR-001 explaining asynchronous communication with Payment Provider via the outbox table. |
+| **What I accepted** | The 3 containers (`Web App`, `API` in Java, `Database` in SQLite), relationships matching Lab 3, the containers table, and ADR-001 with trade-offs and rejected alternatives. |
+| **What I rejected and why** | Rejected adding a separate background worker container or message queue (e.g., RabbitMQ) to keep deployment simple for a single-server university application, running the outbox processor inside the Java API process instead. |
