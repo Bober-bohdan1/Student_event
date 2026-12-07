@@ -6,35 +6,39 @@
 
 Source: [use-case-diagram.puml](use-case-diagram.puml)
 
+## Actors
+
 | Actor | Kind | What they want from the system |
-|---|---|---|
-| **Role One** | primary, a person | _TODO_ |
-| **Role Two** | primary, a person | _TODO_ |
-| **External System** | supporting, an external system | _TODO: what the system uses it for_ |
+| :--- | :--- | :--- |
+| **Visitor** | primary, a person | browse student club events, book tickets, pay for them, or cancel a booking |
+| **Organizer** | primary, a person | publish new club events and validate tickets at the entrance |
+| **Payment Provider** | supporting, an external system | process ticket payments and refunds |
 
-## Use case specification: UC2 Do Something Else
-
-<!-- Replace the title with the number and the name of YOUR main use case — the same name as in the diagram. -->
+## Use case specification: UC2 Book Ticket
 
 | Field | Content |
-|---|---|
-| **Primary actor** | _TODO: the actor who starts the use case_ |
+| :--- | :--- |
+| **Primary actor** | Visitor |
 | **Level** | user goal |
-| **Precondition** | _TODO: what is already true before the use case starts (for example: the customer is signed in)_ |
-| **Success guarantee** | _TODO: what is true in the system after success — something you could check in the database_ |
+| **Precondition** | The visitor is signed in. |
+| **Success guarantee** | A ticket with the status `Reserved` is stored for this visitor and event, decreasing the number of available seats by one. |
 
-**Main success scenario**
+### Main success scenario
 
-1. _TODO: Role One does …_
-2. _TODO: System does …_
-3. _TODO_
-4. _TODO_
-5. _TODO_
+1. Visitor selects an open event from the list of upcoming events.
+2. System displays the event details, ticket price, and the number of available seats.
+3. Visitor confirms the desire to book one ticket for this event.
+4. System checks that the event has not started yet, has at least one available seat, and the visitor has fewer than 2 active tickets for this event.
+5. System creates and stores a ticket with the status `Reserved` and sets a 15-minute payment deadline.
+6. System displays the booked ticket details and payment instructions to the visitor.
 
-**Extensions**
+### Extensions
 
-- **2a.** _TODO: the condition_:
-  _TODO: what the system does. The use case continues at step … / The use case ends._
-- **4a.** _TODO_
+* **4a. The visitor already has 2 active tickets (`Reserved` or `Paid`) for this event:** System refuses the booking and displays the visitor's existing tickets for this event. The use case ends.
+* **4b. The event has no available seats left:** System informs the visitor that the event is sold out. The use case continues at step 1.
+* **4c. The event has already started or registration is closed:** System refuses the booking and informs the visitor. The use case ends.
 
-**Words used above.** _TODO (optional): every word that a reader could understand in two ways, with one meaning._
+**Terms used above:**
+* *Open event* — an upcoming event whose start time is in the future and which has at least one available seat.
+* *Available seats* — the event's total capacity minus tickets currently in `Reserved` or `Paid` status.
+* *Active ticket* — a ticket in `Reserved` or `Paid` status.
