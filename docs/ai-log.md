@@ -21,3 +21,12 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I asked** | Derive a Mermaid domain class diagram and relational ERD for ClubPass based on the nouns and business rules from Lab 1, including the mapping table and non-key constraints. |
 | **What I accepted** | The 6 domain classes (`Visitor`, `Organizer`, `Club`, `Event`, `Tag`, `Ticket`), `TicketStatus` enumeration, join table `event_tags` for the many-to-many relationship, derived `/availableSeats`, and the 11-row mapping table. |
 | **What I rejected and why** | Rejected inheriting `Visitor` and `Organizer` from a base `User` class because they have distinct domain attributes (`studentIdCard` for visitors) and relationships, keeping the model flat and clear. |
+
+## Lab 3 — Behavior
+
+| Field | Content |
+| :--- | :--- |
+| **Tool and model** | Gemini |
+| **What I asked** | Generate a Mermaid sequence diagram for UC2 Book Ticket, a state machine for Ticket matching Lab 2's TicketStatus, and a complete state-event table with edge-case findings. |
+| **What I accepted** | The sequence diagram with `alt` branches for extensions 4a–4c, the 5-state machine with guards and effects, the full state-event matrix, and findings F1 (cancelling a Paid ticket >= 24h before event) and F2 (idempotent handling of duplicate payment webhooks). |
+| **What I rejected and why** | Rejected adding `Payment Provider` directly into the `Book Ticket` sequence diagram because payment happens in a separate use case (`UC3 Pay for Ticket`), keeping UC2 focused and aligned with Lab 1. |
