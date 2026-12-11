@@ -15,7 +15,7 @@ The architecture model is defined as code in [workspace.dsl](workspace.dsl) (Str
 | Container | Technology | What it is responsible for |
 | :--- | :--- | :--- |
 | **Web App** | HTML, JavaScript | User interface pages for visitors and organizers; contains no business rules. |
-| **API** | Java | Enforces all business rules (seat capacity, max 2 tickets per visitor, 15-min reservation timeout), manages the `Ticket` state machine, and exposes the REST API. |
+| **API** | Python | Enforces all business rules (seat capacity, max 2 tickets per visitor, 15-min reservation timeout), manages the `Ticket` state machine, and exposes the REST API. |
 | **Database** | SQLite | Persists events, clubs, visitors, organizers, tickets, and pending payment/refund tasks in the `outbox` table. |
 
 ### Consistency with other labs
@@ -35,7 +35,7 @@ Visitors pay for reserved tickets (UC3) and can cancel paid tickets at least 24 
 
 ### Decision
 
-The Java API does not perform blocking external calls to `Payment Provider` inside the database transaction that updates ticket state. Instead, when a payment or refund needs to be dispatched or confirmed asynchronously, the API writes a task record into the `outbox` table (defined in Lab 2) within the same ACID transaction as the `tickets` update. A background worker inside the API periodically reads unprocessed rows from `outbox`, sends requests to `Payment Provider` over HTTPS, and marks them as `processed_at`.
+The Python API does not perform blocking external calls to `Payment Provider` inside the database transaction that updates ticket state. Instead, when a payment or refund needs to be dispatched or confirmed asynchronously, the API writes a task record into the `outbox` table (defined in Lab 2) within the same ACID transaction as the `tickets` update. A background worker inside the API periodically reads unprocessed rows from `outbox`, sends requests to `Payment Provider` over HTTPS, and marks them as `processed_at`.
 
 ### Consequences
 

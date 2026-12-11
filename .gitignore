@@ -40,3 +40,4 @@ build/
 *.db
 target/
 .idea/
+__pycache__/
